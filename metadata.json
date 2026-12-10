@@ -1,0 +1,6 @@
+{
+  "name": "FolioPDF",
+  "description": "Free browser-based PDF toolkit to merge, split, and compress PDF files locally with zero uploads and complete privacy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
