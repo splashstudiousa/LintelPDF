@@ -20,7 +20,9 @@ export type ToolId =
   | 'pdf-forms'
   | 'scan-to-pdf'
   | 'html-to-pdf'
-  | 'repair-pdf';
+  | 'repair-pdf'
+  | 'performa-filler'
+  | 'admission-file-cover';
 
 export type ToolCategory =
   | 'all'

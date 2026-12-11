@@ -51,6 +51,8 @@ import { TextExtractWorkspace } from './components/TextExtractWorkspace';
 import { RedactWorkspace } from './components/RedactWorkspace';
 import { CompareWorkspace } from './components/CompareWorkspace';
 import { GrayscaleWorkspace } from './components/GrayscaleWorkspace';
+import { PerformaFillerWorkspace } from './components/workspaces/PerformaFillerWorkspace';
+import { AdmissionFileCoverWorkspace } from './components/workspaces/AdmissionFileCoverWorkspace';
 import { ToolIcon3D } from './components/ToolIcon3D';
 import { WorkflowsWorkspace } from './components/WorkflowsWorkspace';
 
@@ -857,6 +859,15 @@ export default function App() {
                       onProcessedFile={handleProcessedFile}
                     />
                   )}
+                  {activeTool === 'performa-filler' && (
+                    <PerformaFillerWorkspace
+                      onProcessedFile={handleProcessedFile}
+                      preloadedFiles={pendingInitialFiles}
+                    />
+                  )}
+                  {activeTool === 'admission-file-cover' && (
+                    <AdmissionFileCoverWorkspace />
+                  )}
                 </div>
 
                 {/* In-Session File Tray & Workflow Chaining */}
@@ -1070,7 +1081,7 @@ export default function App() {
                   <span className="hidden sm:inline text-neutral-600" aria-hidden="true">
                     ·
                   </span>
-                  <span className="hidden sm:inline">{copy.footer.summary}</span>
+                  <span className="hidden sm:inline">Designed by Splash Studio-Muzammil Farooq</span>
                   <span className="text-neutral-600" aria-hidden="true">
                     ·
                   </span>

@@ -14,7 +14,9 @@ export type NewExtraToolId =
   | 'pdf-forms'
   | 'scan-to-pdf'
   | 'html-to-pdf'
-  | 'repair-pdf';
+  | 'repair-pdf'
+  | 'performa-filler'
+  | 'admission-file-cover';
 
 export const EXTRA_TOOL_INPUT_DEFAULTS: Record<NewExtraToolId, CompactToolInput> = {
   'edit-pdf': {
@@ -61,6 +63,24 @@ export const EXTRA_TOOL_INPUT_DEFAULTS: Record<NewExtraToolId, CompactToolInput>
     headline: 'Repair corrupted or unreadable PDF files locally',
     workspaceSubtitle:
       'Attempt tolerant structural recovery or page-by-page reconstruction on damaged PDFs in browser RAM.',
+  },
+  'performa-filler': {
+    slug: 'performa-filler',
+    label: 'Performa Filler',
+    description:
+      'Upload official performa or form PDFs, lock background content, and add custom editable text boxes with font and color controls.',
+    headline: 'Fill official performas with custom text overlays and font controls',
+    workspaceSubtitle:
+      'Lock official performa backgrounds securely while adding custom text boxes with adjustable fonts, sizes, and writing colors.',
+  },
+  'admission-file-cover': {
+    slug: 'admission-file-cover',
+    label: 'Admission File Cover',
+    description:
+      'Generate and fill professional dual admission file covers with handwriting fonts, tick boxes, and print/PDF export.',
+    headline: 'Create & fill admission file covers with authentic handwriting fonts',
+    workspaceSubtitle:
+      'Customize dual admission form covers with handwritten styles, ink colors, same/different student modes, and instant A4 printing.',
   },
 };
 

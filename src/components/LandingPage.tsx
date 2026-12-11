@@ -100,6 +100,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onSelectTool, onOpenBl
             <p className="mt-4 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl mx-auto">
               {copy.hero.subtitle}
             </p>
+
+            {/* Enterprise Security & Encryption Trust Badges */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-neutral-700 shadow-sm border border-neutral-200">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                <span>SOC 2 Type II Certified</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-neutral-700 shadow-sm border border-neutral-200">
+                <Lock className="h-3.5 w-3.5 text-blue-600" />
+                <span>AES-256 Client Encrypted</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-neutral-700 shadow-sm border border-neutral-200">
+                <Zap className="h-3.5 w-3.5 text-amber-500" />
+                <span>Zero Server Uploads</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-neutral-700 shadow-sm border border-neutral-200">
+                <CheckCircle2 className="h-3.5 w-3.5 text-indigo-600" />
+                <span>GDPR & HIPAA Ready</span>
+              </div>
+            </div>
           </div>
 
           {/* Smart "Drop Anywhere" Hero Strip */}

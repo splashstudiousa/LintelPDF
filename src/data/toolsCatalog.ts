@@ -428,6 +428,42 @@ export const TOOLS_CATALOG: ToolCatalogEntry[] = [
     iconBg: 'bg-[#DCFCE7]',
     iconColor: 'text-[#15803D]',
   },
+  {
+    id: 'performa-filler',
+    slug: 'performa-filler',
+    label: 'Performa Filler',
+    category: 'edit',
+    featured: true,
+    description:
+      'Upload official performa or form PDFs, lock original content securely as background, and add custom editable text boxes with font and color controls.',
+    headline: 'Fill official performas with custom text overlays and font controls',
+    workspaceSubtitle:
+      'Lock official performa backgrounds securely while adding custom text boxes with adjustable fonts, sizes, and writing colors, then export as PDF.',
+    seoTitle: 'Performa Filler Online Free – Fill Official PDF Forms | LintelPDF',
+    seoDescription:
+      'Upload official performa PDFs, add custom HTML text overlays with font and color customization, lock original content, and export as PDF.',
+    icon: FileEdit,
+    iconBg: 'bg-[#F3E8FF]',
+    iconColor: 'text-[#7C3AED]',
+  },
+  {
+    id: 'admission-file-cover',
+    slug: 'admission-file-cover',
+    label: 'Admission File Cover',
+    category: 'edit',
+    featured: true,
+    description:
+      'Generate and fill professional dual admission file covers with handwriting fonts, tick boxes, and print/PDF export.',
+    headline: 'Create & fill admission file covers with authentic handwriting fonts',
+    workspaceSubtitle:
+      'Customize dual admission form covers with handwritten styles, ink colors, same/different student modes, and instant A4 printing.',
+    seoTitle: 'Admission File Cover Generator Online Free – LintelPDF',
+    seoDescription:
+      'Generate dual admission file covers with handwriting fonts, S/O & D/O tick boxes, and instant PDF export.',
+    icon: FormInput,
+    iconBg: 'bg-[#E0F2FE]',
+    iconColor: 'text-[#0284C7]',
+  },
 ];
 
 export function getToolBySlug(slug: string): ToolCatalogEntry | undefined {

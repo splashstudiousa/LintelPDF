@@ -34,6 +34,8 @@ const ACCENT_SPOTLIGHTS: Record<ToolId, string> = {
   'scan-to-pdf': 'rgba(217, 119, 6, 0.10)',
   'html-to-pdf': 'rgba(2, 132, 199, 0.10)',
   'repair-pdf': 'rgba(21, 128, 61, 0.10)',
+  'performa-filler': 'rgba(124, 58, 237, 0.10)',
+  'admission-file-cover': 'rgba(2, 132, 199, 0.10)',
 };
 
 export const ToolCard3D: React.FC<ToolCard3DProps> = ({
