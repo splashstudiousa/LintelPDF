@@ -2623,7 +2623,8 @@ export type AppRouteId =
   | 'blog'
   | 'about'
   | 'privacy-policy'
-  | 'terms';
+  | 'terms'
+  | 'sitemap';
 
 export function buildToolPath(
   locale: LocaleCode,
@@ -2637,7 +2638,12 @@ export function buildToolPath(
   if (toolId === 'workflows') {
     return `${prefix}/workflows`;
   }
-  if (toolId === 'about' || toolId === 'privacy-policy' || toolId === 'terms') {
+  if (
+    toolId === 'about' ||
+    toolId === 'privacy-policy' ||
+    toolId === 'terms' ||
+    toolId === 'sitemap'
+  ) {
     return `${prefix}/${toolId}`;
   }
   if (toolId === 'blog') {
@@ -2690,8 +2696,22 @@ export function resolveRouteFromPath(pathname: string): {
     return { locale, toolId: 'workflows', blogClusterId: null, blogSlug: null };
   }
 
-  if (slugPart === 'about' || slugPart === 'privacy-policy' || slugPart === 'terms') {
+  if (
+    slugPart === 'about' ||
+    slugPart === 'privacy-policy' ||
+    slugPart === 'terms' ||
+    slugPart === 'sitemap'
+  ) {
     return { locale, toolId: slugPart, blogClusterId: null, blogSlug: null };
+  }
+
+  if (
+    slugPart === 'file-cover-tag-maker' ||
+    slugPart === 'admission-file-cover' ||
+    slugPart === 'folder-tags' ||
+    slugPart === 'file-cover'
+  ) {
+    return { locale, toolId: 'admission-file-cover', blogClusterId: null, blogSlug: null };
   }
 
   if (slugPart === 'blog') {
@@ -2732,3 +2752,4 @@ export function resolveRouteFromPath(pathname: string): {
 
   return { locale, toolId: null, blogClusterId: null, blogSlug: null };
 }
+

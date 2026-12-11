@@ -448,18 +448,18 @@ export const TOOLS_CATALOG: ToolCatalogEntry[] = [
   },
   {
     id: 'admission-file-cover',
-    slug: 'admission-file-cover',
-    label: 'Admission File Cover',
+    slug: 'file-cover-tag-maker',
+    label: 'File & Folder Cover Tag Maker',
     category: 'edit',
     featured: true,
     description:
-      'Generate and fill professional dual admission file covers with handwriting fonts, tick boxes, and print/PDF export.',
-    headline: 'Create & fill admission file covers with authentic handwriting fonts',
+      'Design, customize, and print all types of file covers, folder tags, lever arch spine labels, and dual-split admission covers in standard sizes with PDF export.',
+    headline: 'Create & print file covers, folder tags & binder spines in standard sizes',
     workspaceSubtitle:
-      'Customize dual admission form covers with handwritten styles, ink colors, same/different student modes, and instant A4 printing.',
-    seoTitle: 'Admission File Cover Generator Online Free – LintelPDF',
+      'Customize A4/Letter front covers, dual-split covers, lever-arch spine inserts, and folder side tags with handwriting styles, checkboxes, and instant PDF print.',
+    seoTitle: 'File & Folder Cover Tag Maker Online Free – PDF Spine & Label Generator | LintelPDF',
     seoDescription:
-      'Generate dual admission file covers with handwriting fonts, S/O & D/O tick boxes, and instant PDF export.',
+      'Create professional folder covers, binder spine labels, lever arch tags, and admission file covers in standard A4, Letter, and spine sizes with handwriting fonts and instant PDF download.',
     icon: FormInput,
     iconBg: 'bg-[#E0F2FE]',
     iconColor: 'text-[#0284C7]',
@@ -468,5 +468,15 @@ export const TOOLS_CATALOG: ToolCatalogEntry[] = [
 
 export function getToolBySlug(slug: string): ToolCatalogEntry | undefined {
   const clean = slug.replace(/^\/+|\/+$/g, '').toLowerCase();
-  return TOOLS_CATALOG.find((t) => t.slug === clean || t.id === clean);
+  return TOOLS_CATALOG.find(
+    (t) =>
+      t.slug === clean ||
+      t.id === clean ||
+      (t.id === 'admission-file-cover' &&
+        (clean === 'admission-file-cover' ||
+          clean === 'file-cover-tag-maker' ||
+          clean === 'folder-tags' ||
+          clean === 'file-cover'))
+  );
 }
+

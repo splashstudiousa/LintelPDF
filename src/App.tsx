@@ -53,6 +53,8 @@ import { CompareWorkspace } from './components/CompareWorkspace';
 import { GrayscaleWorkspace } from './components/GrayscaleWorkspace';
 import { PerformaFillerWorkspace } from './components/workspaces/PerformaFillerWorkspace';
 import { AdmissionFileCoverWorkspace } from './components/workspaces/AdmissionFileCoverWorkspace';
+import { FileCoverTagMakerWorkspace } from './components/workspaces/FileCoverTagMakerWorkspace';
+import { SitemapView } from './components/SitemapView';
 import { ToolIcon3D } from './components/ToolIcon3D';
 import { WorkflowsWorkspace } from './components/WorkflowsWorkspace';
 
@@ -108,12 +110,14 @@ export default function App() {
       SUPPORTED_LOCALES.find((l) => l.code === locale) ?? SUPPORTED_LOCALES[0];
     const isWorkflows = activeTool === 'workflows';
     const isBlog = activeTool === 'blog';
+    const isSitemap = activeTool === 'sitemap';
     const isLegal =
       activeTool === 'about' || activeTool === 'privacy-policy' || activeTool === 'terms';
     const activeArticle = isBlog && blogSlug ? getBlogArticleBySlug(blogSlug) : undefined;
     const activeCluster = isBlog && blogClusterId ? getBlogCluster(blogClusterId) : null;
     const localizedTool =
-      activeTool && !isWorkflows && !isBlog && !isLegal ? toolTexts[activeTool] : null;
+      activeTool && !isWorkflows && !isBlog && !isLegal && !isSitemap ? toolTexts[activeTool] : null;
+
 
     let seoTitle = copy.seoHomeTitle;
     let seoDescription = copy.seoHomeDescription;
@@ -133,6 +137,10 @@ export default function App() {
       seoTitle = 'Terms of Service | LintelPDF';
       seoDescription =
         'Terms of use, local processing guidance, and electronic signature scope for LintelPDF browser tools.';
+    } else if (activeTool === 'sitemap') {
+      seoTitle = 'Ecosystem Sitemap & Directory – LintelPDF';
+      seoDescription =
+        'Explore all 24 client-side PDF tools, automated workflows, knowledge guides, and 26 regional portals in the LintelPDF directory.';
     } else if (isBlog) {
       if (activeArticle) {
         seoTitle = `${activeArticle.seoTitle} | LintelPDF`;
@@ -456,9 +464,11 @@ export default function App() {
     activeTool !== 'blog' &&
     activeTool !== 'about' &&
     activeTool !== 'privacy-policy' &&
-    activeTool !== 'terms'
+    activeTool !== 'terms' &&
+    activeTool !== 'sitemap'
       ? toolTexts[activeTool]
       : null;
+
 
   const localeDir =
     SUPPORTED_LOCALES.find((l) => l.code === locale)?.dir ?? 'ltr';
@@ -644,6 +654,16 @@ export default function App() {
                 onBackHome={() => navigateToTool(null)}
                 onSelectTool={(tool) => navigateToTool(tool)}
                 onNavigateLegal={(legalPage) => navigateToTool(legalPage)}
+              />
+            ) : activeTool === 'sitemap' ? (
+              <SitemapView
+                currentLocale={locale}
+                onSelectTool={(tool) => navigateToTool(tool)}
+                onSelectWorkflow={() => navigateToTool('workflows')}
+                onSelectBlog={(clusterId, slug) =>
+                  navigateToBlog({ clusterId: clusterId as any, slug })
+                }
+                onSwitchLocale={(loc) => switchLocale(loc)}
               />
             ) : activeTool === 'workflows' ? (
               <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-8 sm:py-10 space-y-6">
@@ -866,7 +886,7 @@ export default function App() {
                     />
                   )}
                   {activeTool === 'admission-file-cover' && (
-                    <AdmissionFileCoverWorkspace />
+                    <FileCoverTagMakerWorkspace />
                   )}
                 </div>
 
@@ -1114,6 +1134,16 @@ export default function App() {
                     className="hover:text-white transition-colors"
                   >
                     Terms
+                  </a>
+                  <a
+                    href={buildToolPath(locale, 'sitemap')}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToTool('sitemap');
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    Sitemap
                   </a>
                 </div>
 

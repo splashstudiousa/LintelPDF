@@ -74,15 +74,16 @@ export const EXTRA_TOOL_INPUT_DEFAULTS: Record<NewExtraToolId, CompactToolInput>
       'Lock official performa backgrounds securely while adding custom text boxes with adjustable fonts, sizes, and writing colors.',
   },
   'admission-file-cover': {
-    slug: 'admission-file-cover',
-    label: 'Admission File Cover',
+    slug: 'file-cover-tag-maker',
+    label: 'File & Folder Cover Tag Maker',
     description:
-      'Generate and fill professional dual admission file covers with handwriting fonts, tick boxes, and print/PDF export.',
-    headline: 'Create & fill admission file covers with authentic handwriting fonts',
+      'Design, customize, and print all types of file covers, folder tags, lever arch spine labels, and dual-split admission covers in standard sizes with PDF export.',
+    headline: 'Create & print file covers, folder tags & binder spines in standard sizes',
     workspaceSubtitle:
-      'Customize dual admission form covers with handwritten styles, ink colors, same/different student modes, and instant A4 printing.',
+      'Customize A4/Letter front covers, dual-split covers, lever-arch spine inserts, and folder side tags with handwriting styles, checkboxes, and instant PDF print.',
   },
 };
+
 
 export function buildLocalePack(
   ui: UiCopy,
