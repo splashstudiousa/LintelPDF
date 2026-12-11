@@ -1038,9 +1038,9 @@ export const ToolIcon3D: React.FC<ToolIcon3DProps> = ({ toolId, size = 'md' }) =
           }}
         />
 
-        {/* Volumetric 3D SVG glyph */}
+        {/* Volumetric 3D SVG glyph with initial blur that clears on hover */}
         <div
-          className={`relative z-10 ${glyphWrap} transition-transform duration-200 ease-out group-hover:scale-105`}
+          className={`relative z-10 ${glyphWrap} blur-[3.5px] group-hover:blur-0 transition-[filter,transform] duration-300 ease-out group-hover:scale-105`}
           style={{ transform: 'translateZ(10px)' }}
         >
           {renderGlyph3D(toolId, palette, uid)}
